@@ -1,0 +1,351 @@
+/* Motion System - LearnCode Portfolio */
+/* Modern animations with transform/opacity focus, no layout shift */
+
+:root {
+  /* Duration Tokens */
+  --duration-instant: 0ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  --duration-slower: 500ms;
+  --duration-slowest: 700ms;
+  
+  /* Easing Tokens */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Stagger Delay */
+  --stagger-base: 50ms;
+  --stagger-fast: 30ms;
+  --stagger-slow: 80ms;
+  
+  /* Performance */
+  --will-change-transform: transform;
+  --will-change-opacity: opacity;
+  --will-change-both: transform, opacity;
+  --gpu-acceleration: translateZ(0);
+}
+
+/* Reduced Motion - Respect User Preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .motion-fade-in,
+  .motion-slide-up,
+  .motion-slide-down,
+  .motion-slide-left,
+  .motion-slide-right,
+  .motion-scale-in,
+  .motion-typing {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-blink {
+  0%, 50% {
+    border-color: var(--color-accent);
+  }
+  51%, 100% {
+    border-color: transparent;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(var(--color-accent-rgb), 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(var(--color-accent-rgb), 0.5);
+  }
+}
+
+/* Motion Classes */
+.motion-fade-in {
+  animation: fadeIn var(--duration-normal) var(--ease-out) forwards;
+  will-change: var(--will-change-opacity);
+}
+
+.motion-fade-in-up {
+  animation: fadeInUp var(--duration-normal) var(--ease-out) forwards;
+  will-change: var(--will-change-both);
+}
+
+.motion-fade-in-down {
+  animation: fadeInDown var(--duration-normal) var(--ease-out) forwards;
+  will-change: var(--will-change-both);
+}
+
+.motion-slide-left {
+  animation: slideInLeft var(--duration-slow) var(--ease-out) forwards;
+  will-change: var(--will-change-both);
+}
+
+.motion-slide-right {
+  animation: slideInRight var(--duration-slow) var(--ease-out) forwards;
+  will-change: var(--will-change-both);
+}
+
+.motion-scale-in {
+  animation: scaleIn var(--duration-normal) var(--ease-spring) forwards;
+  will-change: var(--will-change-both);
+}
+
+.motion-pulse {
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+.motion-float {
+  animation: float 3s var(--ease-in-out) infinite;
+}
+
+.motion-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s var(--ease-linear) infinite;
+}
+
+/* Stagger Children */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeInUp var(--duration-normal) var(--ease-out) forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: calc(var(--stagger-base) * 0); }
+.stagger-children > *:nth-child(2) { animation-delay: calc(var(--stagger-base) * 1); }
+.stagger-children > *:nth-child(3) { animation-delay: calc(var(--stagger-base) * 2); }
+.stagger-children > *:nth-child(4) { animation-delay: calc(var(--stagger-base) * 3); }
+.stagger-children > *:nth-child(5) { animation-delay: calc(var(--stagger-base) * 4); }
+.stagger-children > *:nth-child(6) { animation-delay: calc(var(--stagger-base) * 5); }
+.stagger-children > *:nth-child(7) { animation-delay: calc(var(--stagger-base) * 6); }
+.stagger-children > *:nth-child(8) { animation-delay: calc(var(--stagger-base) * 7); }
+
+/* Hover Transitions */
+.hover-lift {
+  transition: transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.hover-scale {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-glow {
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(var(--color-accent-rgb), 0.4);
+}
+
+/* Button Transitions */
+.btn-transition {
+  transition: background-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+
+/* Card Transitions */
+.card-transition {
+  transition: transform var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
+}
+
+/* Link Underline Animation */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Scroll Reveal Animation Base */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Parallax Container */
+.parallax-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.parallax-layer {
+  will-change: transform;
+  transform: var(--gpu-acceleration);
+}
+
+/* Smooth Scroll Snap */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-snap-y {
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-snap-center {
+  scroll-snap-align: center;
+}
+
+/* Loading Skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-tertiary) 25%,
+    var(--color-bg-secondary) 50%,
+    var(--color-bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s var(--ease-linear) infinite;
+  border-radius: var(--radius-md);
+}

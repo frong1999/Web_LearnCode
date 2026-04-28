@@ -1,0 +1,349 @@
+/* Hero Terminal Animation - LearnCode Portfolio */
+/* Typing loop, blinking cursor, command stream, status line */
+
+/* Terminal Container */
+[data-hero-terminal] {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: var(--font-mono);
+  background: var(--color-bg-code);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Terminal Header */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+}
+
+.terminal-btn.close { background: #ff5f56; }
+.terminal-btn.minimize { background: #ffbd2e; }
+.terminal-btn.maximize { background: #27ca40; }
+
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* Terminal Body */
+.terminal-body {
+  padding: var(--space-4) var(--space-5);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Terminal Line */
+.terminal-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-code);
+  color: var(--color-text-secondary);
+}
+
+.terminal-prompt {
+  color: var(--color-accent);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.terminal-content {
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Typing Animation */
+.typing-text {
+  display: inline;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.2em;
+  background-color: var(--color-accent);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursor-blink-terminal 1s step-end infinite;
+}
+
+@keyframes cursor-blink-terminal {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Terminal Output */
+.terminal-output {
+  color: var(--color-text-muted);
+  padding-left: var(--space-6);
+}
+
+.terminal-output.success {
+  color: #4ade80;
+}
+
+.terminal-output.error {
+  color: #f87171;
+}
+
+.terminal-output.info {
+  color: #60a5fa;
+}
+
+/* Syntax Highlighting in Terminal */
+.terminal-keyword { color: var(--color-syntax-keyword); }
+.terminal-string { color: var(--color-syntax-string); }
+.terminal-number { color: var(--color-syntax-number); }
+.terminal-comment { color: var(--color-syntax-comment); }
+.terminal-function { color: var(--color-syntax-function); }
+
+/* Status Line */
+.terminal-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.status-left,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.status-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+/* Command History */
+.terminal-history {
+  max-height: 150px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.terminal-history::-webkit-scrollbar {
+  width: 4px;
+}
+
+.terminal-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terminal-history::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+}
+
+.history-item {
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+/* Progress Bar */
+.terminal-progress {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: var(--space-2);
+}
+
+.terminal-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), #a5b4fc);
+  border-radius: var(--radius-full);
+  animation: progress-fill 2s ease-in-out infinite;
+}
+
+@keyframes progress-fill {
+  0% {
+    width: 0%;
+    transform: translateX(-100%);
+  }
+  50% {
+    width: 50%;
+    transform: translateX(0%);
+  }
+  100% {
+    width: 100%;
+    transform: translateX(100%);
+  }
+}
+
+/* Typing Loop States */
+.typing-state-idle .typing-cursor {
+  animation: cursor-blink-terminal 1s step-end infinite;
+}
+
+.typing-state-typing .typing-cursor {
+  animation: none;
+  opacity: 1;
+}
+
+.typing-state-paused .typing-cursor {
+  animation: cursor-blink-terminal 1s step-end infinite;
+}
+
+/* Command Stream Animation */
+.command-stream {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: stream-in var(--duration-normal) var(--ease-out) forwards;
+}
+
+@keyframes stream-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glow Effect */
+[data-hero-terminal]::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-accent-rgb), 0.3) 0%,
+    transparent 50%,
+    rgba(var(--color-accent-rgb), 0.3) 100%
+  );
+  border-radius: calc(var(--radius-xl) + 2px);
+  z-index: -1;
+  animation: terminal-glow 4s ease-in-out infinite;
+}
+
+@keyframes terminal-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+  [data-hero-terminal] {
+    max-width: 100%;
+    margin: 0 var(--space-4);
+  }
+  
+  .terminal-body {
+    padding: var(--space-3) var(--space-4);
+    min-height: 160px;
+  }
+  
+  .terminal-line {
+    font-size: var(--text-xs);
+  }
+  
+  .terminal-status {
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: flex-start;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+    opacity: 1;
+  }
+  
+  .status-indicator {
+    animation: none;
+  }
+  
+  .terminal-progress-bar {
+    animation: none;
+    width: 100%;
+    transform: none;
+  }
+  
+  [data-hero-terminal]::before {
+    animation: none;
+    opacity: 0.5;
+  }
+  
+  .command-stream {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

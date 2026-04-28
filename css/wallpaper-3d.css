@@ -1,0 +1,296 @@
+/* 3D Wallpaper Engine - LearnCode Portfolio */
+/* Coding-modern shader/canvas background with parallax + ambient glow + grid */
+
+/* Wallpaper Container */
+[data-bg-3d] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-wallpaper);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Base Canvas */
+.wallpaper-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Layer System */
+.wallpaper-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* Grid Lines Layer */
+.wallpaper-grid {
+  background-image: 
+    linear-gradient(rgba(var(--color-accent-rgb), 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--color-accent-rgb), 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-drift 20s linear infinite;
+}
+
+@keyframes grid-drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+/* Ambient Glow Layer */
+.wallpaper-glow {
+  background: 
+    radial-gradient(ellipse at 20% 80%, rgba(var(--color-accent-rgb), 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(var(--color-accent-rgb), 0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(var(--color-accent-rgb), 0.05) 0%, transparent 60%);
+  animation: glow-pulse-slow 8s ease-in-out infinite;
+}
+
+@keyframes glow-pulse-slow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Code Particles Layer */
+.wallpaper-particles {
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(var(--color-accent-rgb), 0.1) 0%, transparent 2px),
+    radial-gradient(circle at 30% 60%, rgba(var(--color-accent-rgb), 0.08) 0%, transparent 1.5px),
+    radial-gradient(circle at 70% 40%, rgba(var(--color-accent-rgb), 0.06) 0%, transparent 1px),
+    radial-gradient(circle at 90% 80%, rgba(var(--color-accent-rgb), 0.1) 0%, transparent 2px),
+    radial-gradient(circle at 50% 90%, rgba(var(--color-accent-rgb), 0.07) 0%, transparent 1.5px),
+    radial-gradient(circle at 20% 30%, rgba(var(--color-accent-rgb), 0.09) 0%, transparent 1px);
+  animation: particles-float 15s ease-in-out infinite;
+}
+
+@keyframes particles-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-30px) rotate(1deg);
+  }
+}
+
+/* Floating Code Snippets */
+.wallpaper-code-snippets {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(var(--color-accent-rgb), 0.06);
+  white-space: pre;
+  line-height: 1.5;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wallpaper-code-snippets .snippet {
+  position: absolute;
+  animation: code-float 25s ease-in-out infinite;
+}
+
+.wallpaper-code-snippets .snippet:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.wallpaper-code-snippets .snippet:nth-child(2) { top: 30%; left: 85%; animation-delay: -5s; }
+.wallpaper-code-snippets .snippet:nth-child(3) { top: 60%; left: 10%; animation-delay: -10s; }
+.wallpaper-code-snippets .snippet:nth-child(4) { top: 80%; left: 70%; animation-delay: -15s; }
+.wallpaper-code-snippets .snippet:nth-child(5) { top: 45%; left: 50%; animation-delay: -20s; }
+
+@keyframes code-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0.06;
+  }
+  25% {
+    transform: translateY(-30px) translateX(10px) rotate(2deg);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translateY(-15px) translateX(-5px) rotate(-1deg);
+    opacity: 0.04;
+  }
+  75% {
+    transform: translateY(-40px) translateX(15px) rotate(1deg);
+    opacity: 0.08;
+  }
+}
+
+/* Connection Lines */
+.wallpaper-connections {
+  stroke: rgba(var(--color-accent-rgb), 0.08);
+  stroke-width: 1;
+  fill: none;
+}
+
+.wallpaper-connections path {
+  stroke-dasharray: 5, 10;
+  animation: dash-flow 3s linear infinite;
+}
+
+@keyframes dash-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -15;
+  }
+}
+
+/* Depth Layer with Parallax */
+.wallpaper-depth {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.wallpaper-depth .depth-layer-1 {
+  transform: translateZ(-100px) scale(1.1);
+  opacity: 0.3;
+}
+
+.wallpaper-depth .depth-layer-2 {
+  transform: translateZ(-50px) scale(1.05);
+  opacity: 0.5;
+}
+
+.wallpaper-depth .depth-layer-3 {
+  transform: translateZ(0);
+  opacity: 0.7;
+}
+
+/* Dark Mode Adjustments */
+[data-theme="dark"] .wallpaper-grid {
+  background-image: 
+    linear-gradient(rgba(var(--color-accent-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--color-accent-rgb), 0.05) 1px, transparent 1px);
+}
+
+[data-theme="dark"] .wallpaper-glow {
+  background: 
+    radial-gradient(ellipse at 20% 80%, rgba(var(--color-accent-rgb), 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(var(--color-accent-rgb), 0.2) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(var(--color-accent-rgb), 0.1) 0%, transparent 60%);
+}
+
+[data-theme="dark"] .wallpaper-particles {
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(var(--color-accent-rgb), 0.2) 0%, transparent 2px),
+    radial-gradient(circle at 30% 60%, rgba(var(--color-accent-rgb), 0.15) 0%, transparent 1.5px),
+    radial-gradient(circle at 70% 40%, rgba(var(--color-accent-rgb), 0.12) 0%, transparent 1px),
+    radial-gradient(circle at 90% 80%, rgba(var(--color-accent-rgb), 0.2) 0%, transparent 2px),
+    radial-gradient(circle at 50% 90%, rgba(var(--color-accent-rgb), 0.15) 0%, transparent 1.5px),
+    radial-gradient(circle at 20% 30%, rgba(var(--color-accent-rgb), 0.18) 0%, transparent 1px);
+}
+
+[data-theme="dark"] .wallpaper-code-snippets {
+  color: rgba(var(--color-accent-rgb), 0.12);
+}
+
+[data-theme="dark"] .wallpaper-code-snippets .snippet {
+  opacity: 0.12;
+}
+
+/* Fallback for Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper-grid,
+  .wallpaper-glow,
+  .wallpaper-particles,
+  .wallpaper-code-snippets .snippet,
+  .wallpaper-connections path {
+    animation: none;
+  }
+  
+  .wallpaper-depth .depth-layer-1,
+  .wallpaper-depth .depth-layer-2,
+  .wallpaper-depth .depth-layer-3 {
+    transform: none;
+  }
+}
+
+/* WebGL Canvas Fallback */
+.wallpaper-webgl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wallpaper-webgl.disabled {
+  display: none;
+}
+
+/* Static Fallback Background */
+.wallpaper-fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 50%, var(--color-bg-tertiary) 100%);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.wallpaper-fallback.active {
+  opacity: 1;
+}
+
+/* Animated Gradient Fallback */
+.wallpaper-gradient-fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(125deg, 
+      var(--color-bg-primary) 0%, 
+      var(--color-bg-tertiary) 25%,
+      var(--color-bg-secondary) 50%,
+      var(--color-bg-tertiary) 75%,
+      var(--color-bg-primary) 100%);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.wallpaper-gradient-fallback.active {
+  opacity: 1;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
